@@ -1,7 +1,7 @@
 ---
 title: "Notes From a UI Dev Learning to Co-Work With AI"
 highlight: "AI feels like both a rival and a drafting partner; knowing its limits lets us design work it cannot replace."
-category: "Tech Blog"
+category: "Work"
 coverImage: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80"
 readingTime: "7 min read"
 publishedAt: "2026-02-01"

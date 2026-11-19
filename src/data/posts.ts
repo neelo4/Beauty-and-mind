@@ -97,8 +97,8 @@ export const posts: BlogPost[] = Object.entries(rawModules)
         : Boolean(data.pinned)
 
     const accentColor =
-      'accentColor' in data && typeof (data as any).accentColor === 'string'
-        ? ((data as any).accentColor as string)
+      typeof data.accentColor === 'string'
+        ? data.accentColor
         : createAccentFromCategory(data.category)
 
     return {

@@ -1,181 +1,121 @@
 import { useState } from 'react'
 import type { BlogPost } from '../data/posts'
+import { SITE_NAME } from '../lib/site'
 
 type AboutMeProps = {
   latestPost?: BlogPost
-  onSelectPost?: (slug: string) => void
 }
 
 const FORM_ENDPOINT = import.meta.env.VITE_FEEDBACK_FORM_ENDPOINT ?? ''
 
-const AboutMe = ({ latestPost, onSelectPost }: AboutMeProps) => {
+const fieldClass =
+  'w-full border border-line bg-paper px-4 py-3 text-base text-ink placeholder:text-ink/40 focus:border-plum/60 focus:outline-none focus:ring-1 focus:ring-plum/40'
+
+const AboutMe = ({ latestPost }: AboutMeProps) => {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
   const [status, setStatus] = useState<'idle' | 'missing'>('idle')
 
-  const canSubmit = message.trim().length > 0
+  const canSubmit = FORM_ENDPOINT && message.trim().length > 0
 
   return (
-    <section className="rounded-[36px] bg-white shadow-soft ring-1 ring-rose/30">
-      <div className="flex flex-col gap-6 px-8 py-10 md:flex-row md:items-center md:gap-10 md:px-12 md:py-12">
-        <div className="relative flex shrink-0 items-center justify-center">
-          <button
-            type="button"
-            className={`group relative flex h-28 w-28 items-center justify-center rounded-full p-[3px] transition duration-300 hover:scale-105 md:h-32 md:w-32 ${
-              latestPost
-                ? 'bg-gradient-to-tr from-rose via-rose to-rose shadow-[0_0_30px_rgba(245,70,123,0.45)] animate-pulse'
-                : 'bg-gradient-to-tr from-ink/10 via-ink/15 to-ink/10'
-            }`}
-            onClick={() => {
-              if (latestPost && onSelectPost) {
-                onSelectPost(latestPost.slug)
-              }
-            }}
-          >
-            <span className="block h-full w-full overflow-hidden rounded-full border-4 border-white">
-              <img
-                src="/images/neelofar-khan.jpeg"
-                alt="Neelofar Khan"
-                className="h-full w-full object-cover"
-              />
-            </span>
-          </button>
-          {latestPost ? (
-            <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-white px-4 py-1 text-xs font-semibold uppercase tracking-[0.25em] text-rose/70 shadow-md">
-              Latest Story
-            </div>
-          ) : null}
-        </div>
-        <div className="flex flex-col gap-4 text-sm leading-relaxed text-ink/75 md:text-base">
-          <div className="flex flex-col gap-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-rose/70">
-              Designing interfaces that feel like instructions for ease.
-            </p>
-            <h2 className="text-3xl font-display font-semibold leading-tight tracking-tight text-ink md:text-[2.4rem]">
-              I shape thoughtful interfaces for real teams.
-            </h2>
-          </div>
-            <p className="text-[1.05rem] leading-relaxed text-ink/75 md:text-[1.1rem] md:leading-[1.75]">
-              On Signal Stack Journal I share the playbooks behind resilient model-driven UX-component
-              patterns, telemetry tips, and the rituals that keep interfaces accountable. Less mystique,
-              more measurable outcomes.
-            </p>
-          {latestPost ? (
-            <div className="mt-4 flex flex-col gap-4 rounded-[26px] border border-rose/30 bg-rose/10 px-5 py-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSelectPost?.(latestPost.slug)
-                    window.scrollTo({ top: 0, behavior: 'smooth' })
-                  }}
-                  className="group inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-rose transition duration-200 hover:bg-rose/80 hover:text-white"
-                >
-                  View latest story
-                  <span
-                    aria-hidden="true"
-                    className="translate-y-[1px] transition-transform group-hover:translate-x-1"
-                  >
-                    →
-                  </span>
-                </button>
-                <span className="text-xs font-semibold uppercase tracking-[0.25em] text-rose/80">
-                  {latestPost.title}
-                </span>
-              </div>
-              <form
-                className="grid gap-3 text-sm text-ink/70"
-                action={FORM_ENDPOINT || '#'}
-                method="POST"
-                onSubmit={(event) => {
-                  if (!FORM_ENDPOINT) {
-                    event.preventDefault()
-                    setStatus('missing')
-                  }
-                }}
-              >
-                <p className="text-xs font-semibold uppercase tracking-[0.25em] text-rose/70">
-                  Share your reflections
-                </p>
-                <input type="hidden" name="story" value={latestPost.title} />
-                <label className="flex flex-col gap-1">
-                  <span className="text-xs font-semibold uppercase tracking-[0.15em] text-ink/50">
-                    Name
-                  </span>
-                  <input
-                    name="name"
-                    type="text"
-                    placeholder="Your name"
-                    value={name}
-                    onChange={(event) => setName(event.target.value)}
-                    className="rounded-full border border-rose/30 bg-white px-4 py-2 text-sm text-ink focus:border-rose/60 focus:outline-none focus:ring-2 focus:ring-rose/40"
-                  />
-                </label>
-                <label className="flex flex-col gap-1">
-                  <span className="text-xs font-semibold uppercase tracking-[0.15em] text-ink/50">
-                    Email (optional)
-                  </span>
-                  <input
-                    name="_replyto"
-                    type="email"
-                    placeholder="you@example.com"
-                    value={email}
-                    onChange={(event) => setEmail(event.target.value)}
-                    className="rounded-full border border-rose/30 bg-white px-4 py-2 text-sm text-ink focus:border-rose/60 focus:outline-none focus:ring-2 focus:ring-rose/40"
-                  />
-                </label>
-                <label className="flex flex-col gap-1">
-                  <span className="text-xs font-semibold uppercase tracking-[0.15em] text-ink/50">
-                    Comment
-                  </span>
-                  <textarea
-                  name="message"
-                  rows={3}
-                  placeholder="What resonated with you?"
-                  value={message}
-                  onChange={(event) => setMessage(event.target.value)}
-                  className="w-full rounded-3xl border border-rose/30 bg-white px-4 py-3 text-sm text-ink focus:border-rose/60 focus:outline-none focus:ring-2 focus:ring-rose/40"
-                />
-                </label>
-                <button
-                  type={FORM_ENDPOINT ? 'submit' : 'button'}
-                  disabled={!FORM_ENDPOINT || !canSubmit}
-                  className={`inline-flex w-fit items-center justify-center rounded-full px-6 py-2 text-xs font-semibold uppercase tracking-[0.25em] transition ${
-                    FORM_ENDPOINT && canSubmit
-                      ? 'bg-[#f2448b] text-white hover:bg-[#d83878]'
-                      : 'cursor-not-allowed bg-rose/20 text-ink/40'
-                  }`}
-                  title={
-                    FORM_ENDPOINT
-                      ? canSubmit
-                        ? 'Send your note'
-                        : 'Add your message first'
-                      : 'Add VITE_FEEDBACK_FORM_ENDPOINT to enable submissions'
-                  }
-                >
-                  Send love
-                </button>
-                {FORM_ENDPOINT ? (
-                  <p className="text-[11px] text-ink/50">
-                    Your words come straight to me. Leave an email if you’d like me to write back.
-                  </p>
-                ) : (
-                  <p className="text-[11px] text-rose/80">
-                    Add `VITE_FEEDBACK_FORM_ENDPOINT` in your environment pointing to a Formspree (or
-                    similar) endpoint to start collecting messages.
-                  </p>
-                )}
-                {status === 'missing' ? (
-                  <p className="text-[11px] font-semibold text-rose">
-                    Submission blocked: configure `VITE_FEEDBACK_FORM_ENDPOINT` before publishing.
-                  </p>
-                ) : null}
-              </form>
-            </div>
-          ) : null}
+    <section
+      id="about"
+      className="grid scroll-mt-8 gap-12 bg-card px-6 py-12 sm:px-10 md:py-16 lg:grid-cols-2 lg:gap-16 lg:px-14"
+    >
+      <div className="flex flex-col gap-6">
+        <img
+          src="/images/neelofar-khan.jpeg"
+          alt="Neelofar Khan"
+          className="h-28 w-28 rounded-full object-cover md:h-32 md:w-32"
+        />
+        <h2 className="font-display text-4xl font-normal leading-[1.1] tracking-[-0.02em] text-plum md:text-5xl">
+          Hello, I’m Neelofar.
+        </h2>
+        <div className="flex max-w-xl flex-col gap-4 font-serif text-[1.15rem] leading-[1.75] text-ink/85">
+          <p>
+            Beauty and Mind is where I slow down and write about the things I make and the way making
+            them feels: the small details that turn something useful into something lovely, the new tools
+            changing how we work, and how to stay curious and steady through it all.
+          </p>
+          <p>Pull up a chair. I’m glad you’re here.</p>
         </div>
       </div>
+
+      <form
+        id="write"
+        className="flex scroll-mt-8 flex-col gap-4"
+        action={FORM_ENDPOINT || '#'}
+        method="POST"
+        onSubmit={(event) => {
+          if (!FORM_ENDPOINT) {
+            event.preventDefault()
+            setStatus('missing')
+          }
+        }}
+      >
+        <div className="flex flex-col gap-2">
+          <span className="font-serif text-[1.02rem] italic text-accent">
+            Write to me
+          </span>
+          <p className="text-base text-ink/70">
+            A thought, a question, or something a story stirred up. Your words come straight to me.
+          </p>
+        </div>
+        <input type="hidden" name="site" value={SITE_NAME} />
+        {latestPost ? <input type="hidden" name="story" value={latestPost.title} /> : null}
+        <label className="flex flex-col gap-1.5">
+          <span className="text-sm font-medium text-ink/70">Name</span>
+          <input
+            name="name"
+            type="text"
+            placeholder="Your name"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            className={fieldClass}
+          />
+        </label>
+        <label className="flex flex-col gap-1.5">
+          <span className="text-sm font-medium text-ink/70">Email (optional, if you’d like a reply)</span>
+          <input
+            name="_replyto"
+            type="email"
+            placeholder="you@example.com"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            className={fieldClass}
+          />
+        </label>
+        <label className="flex flex-col gap-1.5">
+          <span className="text-sm font-medium text-ink/70">Message</span>
+          <textarea
+            name="message"
+            rows={4}
+            placeholder="What resonated with you?"
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
+            className={fieldClass}
+          />
+        </label>
+        <button
+          type={FORM_ENDPOINT ? 'submit' : 'button'}
+          disabled={!canSubmit}
+          className={`mt-2 inline-flex w-fit items-center justify-center px-7 py-3 text-base font-medium transition ${
+            canSubmit ? 'bg-plum text-paper hover:bg-plum/90' : 'cursor-not-allowed bg-ink/10 text-ink/40'
+          }`}
+        >
+          Send
+        </button>
+        {import.meta.env.DEV && !FORM_ENDPOINT ? (
+          <p className="text-xs text-accent">
+            Dev note: set VITE_FEEDBACK_FORM_ENDPOINT (e.g. a Formspree URL) to enable this form.
+          </p>
+        ) : null}
+        {status === 'missing' ? (
+          <p className="text-sm text-accent">Messages aren’t switched on just yet. Please check back soon.</p>
+        ) : null}
+      </form>
     </section>
   )
 }

@@ -6,30 +6,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#1f2933',
-        blush: '#f8e7f1',
-        sky: '#c7e1ff',
-        mint: '#ccf1e6',
-        rose: '#f5d0e6',
+        ink: '#2b2528',
+        paper: '#f6f1ef',
+        card: '#fcfaf9',
+        plum: '#5a2a3e',
+        accent: '#9a4458',
+        line: '#e9dfdc',
       },
       fontFamily: {
-        display: [
-          '"Avenir Next"',
-          'Avenir',
-          '"Plus Jakarta Sans"',
-          'system-ui',
-          'sans-serif',
-        ],
-        sans: [
-          '"Avenir Next"',
-          'Avenir',
-          '"Plus Jakarta Sans"',
-          'system-ui',
-          'sans-serif',
-        ],
-      },
-      boxShadow: {
-        soft: '0 20px 50px -20px rgba(31, 41, 51, 0.35)',
+        display: ['Fraunces', 'Georgia', '"Times New Roman"', 'serif'],
+        serif: ['"Source Serif 4"', 'Georgia', '"Times New Roman"', 'serif'],
+        sans: ['"DM Sans"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+        mono: ['"DM Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
     },
   },

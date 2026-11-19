@@ -1,20 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="stack" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#5B7CFA" />
-      <stop offset="1" stop-color="#8B5CF6" />
-    </linearGradient>
-    <linearGradient id="signal" x1="18" y1="20" x2="46" y2="44" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#E4F3FF" stop-opacity="0.95" />
-      <stop offset="1" stop-color="#C3DAFF" stop-opacity="0.7" />
-    </linearGradient>
-  </defs>
-  <rect x="6" y="6" width="52" height="52" rx="16" fill="url(#stack)" />
-  <g stroke="url(#signal)" stroke-width="3" stroke-linecap="round">
-    <path d="M20 42c6-5 6-15 0-20" />
-    <path d="M28 42c6-5 6-15 0-20" />
-    <path d="M36 42c6-5 6-15 0-20" />
-  </g>
-  <circle cx="44" cy="32" r="5" fill="#0F172A" stroke="#E0ECFF" stroke-width="2" />
-  <circle cx="44" cy="32" r="2" fill="#A5B4FC" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#f3f1ec" />
+  <text x="32" y="45" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#1f5241">b</text>
+  <circle cx="45" cy="44" r="3" fill="#9a4f22" />
 </svg>

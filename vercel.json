@@ -1,5 +1,10 @@
 {
   "routes": [
+    {
+      "src": "/post/(closures-click-for-react-state|event-loop-diagrams-for-react-devs|analyzing-beauty-like-ui-patterns|empathizing-with-beauty-in-ui)/?",
+      "status": 308,
+      "headers": { "Location": "https://www.pixelandmind.co.uk/post/$1" }
+    },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
