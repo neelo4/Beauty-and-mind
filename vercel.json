@@ -5,6 +5,11 @@
       "status": 308,
       "headers": { "Location": "https://www.pixelandmind.co.uk/post/$1" }
     },
+    {
+      "src": "/post/the-quiet-scoreboard/?",
+      "status": 308,
+      "headers": { "Location": "/post/the-freedom-to-be-yourself" }
+    },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
